@@ -9,6 +9,11 @@ button,select,textarea{font:inherit;border:1px solid #cdd9e3;background:white;co
 .track{display:flex;margin:20px -8px 9px}.step{flex:1;text-align:center;font-size:12px;position:relative;color:#627488}.step:before{content:'';height:3px;background:#dde5eb;position:absolute;top:10px;right:50%;width:100%}.step:first-child:before{display:none}.step span{display:block;position:relative;margin:0 auto 6px;width:22px;height:22px;border-radius:100%;background:#edf2f6;line-height:22px}.done{color:#00766b;font-weight:650}.done span,.done:before{background:#098479;color:white}.step small{display:block;font-size:10px;font-weight:400}.actions{flex-wrap:wrap;margin-top:12px}.score{font-size:14px;background:#f1f6fa;border-radius:8px;padding:10px;margin:12px 0}.review{background:#effbf9;border-color:#94dcd2}.queue{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.ticket{margin:0}.ticket select{font-size:14px}.ticket .actions{justify-content:space-between}.tabs button{padding:7px 13px}.tabs{display:flex;gap:6px}.flash{background:#ddf6ee;color:#075d54;padding:12px;border-radius:10px;margin-bottom:16px}footer{text-align:center;padding:22px}dialog{width:min(440px,94%);color:inherit;border:none;border-radius:18px;padding:25px}dialog::backdrop{background:#071b32a8}dialog p{margin:10px 0}.note{overflow-wrap:anywhere}
 @media(max-width:800px){.grid,.queue{grid-template-columns:1fr}.art{display:none}.stat{padding:14px;gap:8px}.stats{gap:8px}.stat svg{width:35px;height:35px;padding:7px}}
 @media(max-width:600px){header{flex-direction:column;gap:10px;padding:12px 0}.switch,.switch button{width:100%}.switch button{padding:8px}.stat{display:block;text-align:center;padding:12px 2px}.stat svg{display:none}.stat small,.meta small,.reset{font-size:12px}.stat strong{font-size:24px}.hero main{padding:20px 0 55px}.hero p{font-size:14px}section{padding:15px}.meta{gap:4px}.reset{white-space:nowrap}.notice{font-size:13px}.step{font-size:11px}.ticket,details{padding:12px}.head{gap:8px}h2{font-size:19px}}
+
+.photo{display:block;width:100%;max-height:340px;object-fit:contain;background:#eef4f5;border-radius:10px;margin-top:12px}
+.photoButtons{display:flex;gap:8px}
+form .photoButtons button{margin-top:8px;color:#00796f;padding:10px 5px}
+#removePhoto[hidden]{display:none}
 </style>
 <nav><header><div class="brand"><span id="logo"></span><span>FixQueue <b>PG</b></span></div><div class="switch" id="views"></div></header></nav>
 <div class="hero"><main><div class="over">25CPD37 &nbsp; / &nbsp; PG MAINTENANCE</div><h1 id="title"></h1><p id="subtitle"></p>
@@ -64,7 +69,12 @@ function create(a,f,time=Date.now(),s=2){
  return id
 }
 function save(msg=''){
- localStorage.setItem(key,JSON.stringify(data))
+ try{localStorage.setItem(key,JSON.stringify(data))}
+ catch{
+ data=JSON.parse(localStorage.getItem(key))||seed()
+ alert('Report changes could not be saved. Check browser storage or remove the photo and try again.')
+ return
+ }
  render(msg)
 }
 const options=(list,v)=>list.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')
@@ -93,22 +103,57 @@ function resident(){
  <label>Asset<select id="asset"></select></label>
  <label>Fault category<select id="fault">${options(faults,0)}</select></label>
  <label>Note <small>(optional)</small><textarea id="note" rows="2" maxlength="240" placeholder="Describe the fault without personal details"></textarea></label>
+ <div style="margin-top:16px">Photo <small>(optional)</small></div>
+ <input hidden id="camera" type="file" accept="image/*" capture="environment">
+ <input hidden id="gallery" type="file" accept="image/*">
+ <div class="photoButtons">
+ <button type="button" id="snap"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>Take photo</button>
+ <button type="button" id="choose">Upload photo</button></div>
+ <div id="preview" role="status"></div>
+ <button type="button" hidden id="removePhoto">Remove photo</button>
  <button class="primary">Submit report &nbsp; →</button></form></section>
  <section><div class="row head"><h2>${icon('tickets')}My tickets</h2><select aria-label="Demo resident" id="who">${['A','B'].map(x=>'<option value="'+x+'" '+(x===data.who?'selected':'')+'>Resident '+x+'</option>').join('')}</select></div>
  ${ids.map((id,i)=>{
  const t=ticket(id),pending=mine.filter(r=>r.id===id&&r.kind==='pending').length
- return `<details ${i?'':'open'}><summary>${heading(t)}</summary>${pending?'<p class="pending chip">'+pending+' awaiting caretaker review</p>':''}${timeline(t)}<small>${attached(t).length} report(s) on this ticket</small></details>`
+ return `<details ${i?'':'open'}><summary>${heading(t)}</summary>${pending?'<p class="pending chip">'+pending+' awaiting caretaker review</p>':''}${timeline(t)}<small>${attached(t).length} report(s) on this ticket</small>${mine.filter(r=>r.id===id).map(showPhoto).join('')}</details>`
  }).join('')}</section></div>`
  $('who').onchange=e=>{data.who=e.target.value;save()}
  $('place').onchange=()=>{$('asset').innerHTML=assets.map(([p,n,c],i)=>p===places[$('place').value]?`<option value="${i}">${n} · ${c}</option>`:'').join('')}
  $('place').onchange()
+ let photo=''
+ const preview=$('preview'), remove=$('removePhoto'), buttons=$('form').querySelectorAll('button')
+ $('snap').onclick=()=>$('camera').click()
+ $('choose').onclick=()=>$('gallery').click()
+ remove.onclick=()=>{photo=''; preview.replaceChildren(); remove.hidden=true}
+ async function preparePhoto(){
+ const file=this.files[0]
+ if(!file)return
+ this.value=''
+ buttons.forEach(b=>b.disabled=true)
+ preview.textContent='Preparing photo…'
+ try{
+ const bitmap=await createImageBitmap(file)
+ const canvas=document.createElement('canvas')
+ const scale=Math.min(1,1024/Math.max(bitmap.width,bitmap.height))
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+ canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+ canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+ bitmap.close()
+ photo=canvas.toDataURL('image/jpeg',0.74)
+ preview.innerHTML=showPhoto({photo})
+ remove.hidden=false
+ }catch{
+ preview.innerHTML=showPhoto({photo})+'Could not read this image. Try a JPEG or PNG.'
+ }finally{buttons.forEach(b=>b.disabled=false)}
+ }
+ $('camera').onchange=$('gallery').onchange=preparePhoto
  $('form').onsubmit=e=>{
  e.preventDefault()
  const a=+$('asset').value,f=+$('fault').value,list=matches(a,f)
  function submit(id){
  const pending=!!id
  id=id||create(a,f)
- data.reports.push({id,who:data.who,kind:pending?'pending':'original',time:Date.now(),note:$('note').value.trim()})
+ data.reports.push({photo,id,who:data.who,kind:pending?'pending':'original',time:Date.now(),note:$('note').value.trim()})
  $('match').close()
  save('#FQ-'+id+(pending?' · Repeat sent for caretaker review.':' · New ticket opened.'))
  window.scrollTo(0,0)
@@ -135,7 +180,13 @@ function advance(id){
  t.history.push(Date.now())
  save('#FQ-'+id+' · '+states[stage(t)])
 }
+function showPhoto(r){
+ return /^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(r.photo)?'<img class="photo" alt="Reported issue" src="'+r.photo+'">':''
+}
 function note(r){
+ return showPhoto(r)+noteText(r)
+}
+function noteText(r){
  return r.note?'<p class="note">'+r.note.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</p>':''
 }
 function queue(){
@@ -150,7 +201,7 @@ function queue(){
  return `<article class="ticket">${heading(t)}
  <div class="score"><b>Score ${score}</b> &nbsp; · &nbsp; 3 × ${t.s} + ${Math.min(count,3)} + ${Math.min(days,3)}<br><small>${levels[t.s]} severity · ${count} distinct reporter(s) · ${days} full day(s)</small></div>
  <small>${attached(t).length} report(s) · Opened ${new Date(t.history[0]).toLocaleString()}</small>
- ${notes?'<details><summary>Report notes</summary>'+notes+'</details>':''}
+ ${notes?'<details><summary>Report details</summary>'+notes+'</details>':''}
  ${closed?timeline(t):`<div class="actions"><select aria-label="Severity FQ-${t.id}" onchange="ticket(${t.id}).s=+this.value;save('Priority updated for #FQ-${t.id}')">${levels.map((x,i)=>i?`<option value="${i}" ${i===t.s?'selected':''}>${i} · ${x}</option>`:'').join('')}</select>${blocked?'<small>Review repeats before resolving.</small>':`<button class="primary" onclick="advance(${t.id})">${['Assign','Start work','Resolve'][stage(t)]} →</button>`}</div>`}
  </article>`
  }).join('')||'No tickets in this view.'}</div></section>`
