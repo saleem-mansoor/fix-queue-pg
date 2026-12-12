@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixQueue PG · 25CPD37</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#142c46;font:15px/1.5 system-ui,sans-serif}main,header{width:min(1100px,92%);margin:auto}nav,.hero{background:#102842;color:white}header,.row,.stats,.switch,.stat,.actions{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid #ffffff21}.brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:750;letter-spacing:-.8px}.brand b{color:#5ee0cf}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.brand svg{background:#24baa9;color:#102842;padding:6px;width:36px;height:36px;border-radius:11px;stroke-width:2.6}
+button,select,textarea{font:inherit;border:1px solid #cdd9e3;background:white;color:inherit;border-radius:9px;padding:10px 13px}button,select,summary{cursor:pointer}button{display:inline-flex;justify-content:center;align-items:center;gap:8px;font-size:14px;font-weight:650}button:hover{filter:brightness(.94)}button svg{width:17px}.switch{background:#203c58;padding:4px;border-radius:12px;gap:2px}.switch button{background:transparent;border:0;padding:9px 19px;color:#d3dfea}.switch .active,.primary{background:#087e77;color:white;border-color:#087e77}.switch .active{background:#0b9086}
+.hero main{position:relative;padding:30px 0 65px}.art{position:absolute;right:0;bottom:35px;width:36%;height:auto;max-height:155px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.4px;line-height:1.25;margin:5px 0 8px}.hero p{color:#c2d3e2}.over{font-size:11px;font-weight:750;color:#63daca;letter-spacing:2px}.stats{margin-top:-36px;position:relative;gap:18px}.stat,section{background:white;border:1px solid #dce5ec;border-radius:16px;box-shadow:0 3px 8px #12325205}.stat{flex:1;padding:18px 24px;gap:16px}.stat strong{font-size:29px;line-height:1.1;display:block;letter-spacing:-1px}.stat svg{width:48px;height:48px;padding:12px;border-radius:14px;background:#e0f6f2;color:#008578}.stat:nth-child(2) svg{color:#3267c1;background:#e7efff}.stat:last-child svg{color:#7554bb;background:#f0ebff}small,.muted,footer{font-size:13px;color:#536980}.meta{margin:11px 0}.reset{border:none;background:none;color:#34536c;padding:4px}.notice{display:flex;align-items:center;gap:11px;background:#fff7e6;color:#744710;border:1px solid #f4dfb3;padding:12px 16px;border-radius:11px;font-size:14px;margin-bottom:21px}
+.grid{display:grid;grid-template-columns: .94fr 1.16fr;gap:22px;align-items:start}section{padding:23px;min-width:0}h2{font-size:21px;letter-spacing:-.6px;display:flex;gap:9px;align-items:center}h2 svg,.id{color:#00796f}h3{font-size:17px;margin:6px 0 2px}label{display:block;font-size:14px;font-weight:600;margin-top:15px}label select,textarea{display:block;width:100%;margin-top:6px;font-weight:400}textarea{resize:vertical}form button{width:100%;margin-top:18px}.head{margin-bottom:16px;flex-wrap:wrap}.head select{font-size:14px;padding:7px}.ticket,details,.review{border:1px solid #d7e2ea;border-radius:12px;padding:16px;margin-top:12px}summary{list-style:none;position:relative;padding-right:26px}summary:after{content:'⌄';position:absolute;right:0;top:0;font-size:20px}details[open] summary:after{transform:rotate(180deg)}.id{font-size:13px;letter-spacing:.4px;font-weight:750}.chip{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;color:#215fae;background:#e6f0ff}.s1{color:#6343a6;background:#efeaff}.s2,.pending{color:#905304;background:#fff0cf}.s3{color:#08715a;background:#dff6ec}
+.track{display:flex;margin:20px -8px 9px}.step{flex:1;text-align:center;font-size:12px;position:relative;color:#627488}.step:before{content:'';height:3px;background:#dde5eb;position:absolute;top:10px;right:50%;width:100%}.step:first-child:before{display:none}.step span{display:block;position:relative;margin:0 auto 6px;width:22px;height:22px;border-radius:100%;background:#edf2f6;line-height:22px}.done{color:#00766b;font-weight:650}.done span,.done:before{background:#098479;color:white}.step small{display:block;font-size:10px;font-weight:400}.actions{flex-wrap:wrap;margin-top:12px}.score{font-size:14px;background:#f1f6fa;border-radius:8px;padding:10px;margin:12px 0}.review{background:#effbf9;border-color:#94dcd2}.queue{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.ticket{margin:0}.ticket select{font-size:14px}.ticket .actions{justify-content:space-between}.tabs button{padding:7px 13px}.tabs{display:flex;gap:6px}.flash{background:#ddf6ee;color:#075d54;padding:12px;border-radius:10px;margin-bottom:16px}footer{text-align:center;padding:22px}dialog{width:min(440px,94%);color:inherit;border:none;border-radius:18px;padding:25px}dialog::backdrop{background:#071b32a8}dialog p{margin:10px 0}.note{overflow-wrap:anywhere}
+@media(max-width:800px){.grid,.queue{grid-template-columns:1fr}.art{display:none}.stat{padding:14px;gap:8px}.stats{gap:8px}.stat svg{width:35px;height:35px;padding:7px}}
+@media(max-width:600px){header{flex-direction:column;gap:10px;padding:12px 0}.switch,.switch button{width:100%}.switch button{padding:8px}.stat{display:block;text-align:center;padding:12px 2px}.stat svg{display:none}.stat small,.meta small,.reset{font-size:12px}.stat strong{font-size:24px}.hero main{padding:20px 0 55px}.hero p{font-size:14px}section{padding:15px}.meta{gap:4px}.reset{white-space:nowrap}.notice{font-size:13px}.step{font-size:11px}.ticket,details{padding:12px}.head{gap:8px}h2{font-size:19px}}
+</style>
+<nav><header><div class="brand"><span id="logo"></span><span>FixQueue <b>PG</b></span></div><div class="switch" id="views"></div></header></nav>
+<div class="hero"><main><div class="over">25CPD37 &nbsp; / &nbsp; PG MAINTENANCE</div><h1 id="title"></h1><p id="subtitle"></p>
+<svg class="art" viewBox="0 0 380 150" aria-hidden="true" stroke="#61cfc1" stroke-width="1.4">
+<defs><pattern id="windows" width="25" height="26" patternUnits="userSpaceOnUse"><rect x="5" y="4" width="13" height="15" rx="1" fill="#224969"/><path d="M11 4v15"/></pattern><g id="tree"><rect width="23" height="53" rx="12" fill="#115459"/><path d="M12 68V17m0 22 6-8m-6 0-6-7"/></g></defs>
+<path stroke="#355775" d="M8 140V93h35V61h35v79m200 0V45h42v47h37v48M16 39h68m-50 0a14 14 0 0 1 27-6q13-4 15 6M270 20h83"/>
+<path fill="#154454" d="M76 140V60h73V20h103v52h50v68Z"/><path fill="url(#windows)" d="M79 75h67v65H79zm75-51h92v80h-92zm100 54h43v62h-43z"/>
+<path d="M144 20h113M70 60h79m0 0v80m103-68v68m-80 0v-31h55v31m-28-30v30m-34-31h69M177 20V7h45v13"/>
+<path fill="#ffd188" stroke="none" d="M180 30h13v15h-13zm25 26h13v15h-13zM105 82h13v15h-13zm150 26h13v15h-13z"/>
+<use href="#tree" x="53" y="72"/><use href="#tree" x="291" y="72"/><use href="#tree" x="321" y="72"/><path d="M6 140h365"/>
+</svg></main></div>
+<main><div class="stats" id="stats"></div><div class="row meta"><small>Simulation only — not survey results.</small><button class="reset" id="reset">↻ &nbsp; Reset demo</button></div>
+<div class="notice"><svg viewBox="0 0 24 24"><path d="M12 3 1 21h22ZM12 10v4m0 3v.2"/></svg><span><b>Urgent hazard?</b> Contact the PG’s emergency or caretaker contact immediately. Do not use this queue.</span></div>
+<div id="message" role="status"></div><div id="app"></div>
+<footer>Resident / Caretaker is a demo view switch only. No authentication. Data stays in this browser.</footer></main>
+<dialog id="match"></dialog>
+<script>
+const $=id=>document.getElementById(id), icons={
+logo:'M3 11 12 3l9 8v10H3Zm5 3 3 3 5-6',
+person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a8 6 0 0 1 16 0v2',
+tools:'M14 5a6 6 0 0 0-1 7L3 20l2 2 9-9a6 6 0 0 0 8-7l-4 4-4-4 4-4q-3 0-4 3Z',
+reports:'M8 4H4v18h16V4h-4M8 2h8v5H8ZM8 12h8m-8 5h5',
+tickets:'M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2',
+link:'M9 15l6-6m-5-1 4-4a4.25 4.25 0 0 1 6 6l-4 4m-2 2-4 4a4.25 4.25 0 0 1-6-6l4-4',
+add:'M12 6v12m-6-6h12M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0'}
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'}
+$('logo').outerHTML=icon('logo')
+const assets=[
+['Ground corridor','Light','LT-01'],['Laundry','Drain','DR-01'],['Level 1 laundry','Washer','WM-01'],
+['Ground corridor','Light','LT-02'],['Common room','Fan','FN-01'],['Pantry','Tap','TP-01'],['Level 2','Door','DO-02'],['Study room','Light','LT-03'],['Pantry','Filter','WF-01'],['Laundry','Drain','DR-02'],['Common room','Chair','CH-01']]
+const faults=['Blocked','Not working','Leaking','Damaged','Noisy','Flickering'],states=['Open','Assigned','In progress','Resolved'],levels=['','Minor','Normal','High'],day=86400000,key='fixqueue.pg.v1'
+function seed(){
+ const now=Date.now(),tickets=[],reports=[]
+ // Asset, fault, severity, age in days, stage, synthetic reporters
+ ;[[0,1,2,10,3,'ABCDAB'],[1,0,2,5,0,'BCB'],[2,1,2,2.6,2,'ABA'],[3,1,1,4,1,'BC'],[4,4,1,3,0,'CD'],[5,2,2,2.1,1,'CC'],[6,3,1,2,0,'BD'],[7,5,1,1.7,3,'BB'],[8,1,2,1.2,0,'CD'],[9,0,2,1,0,'B'],[0,1,3,.5,0,'B'],[10,3,1,.2,0,'AA']].forEach(([a,f,s,age,stage,people],i)=>{
+ const id=101+i,time=now-age*day
+ tickets.push({id,a,f,s,history:Array.from({length:stage+1},(_,j)=>time+j*age*day/4)})
+ ;[...people].forEach((who,j)=>reports.push({who,id,kind:j?'linked':'original',time:time+j*600000,note:''}))
+ })
+ return {tickets,reports,who:'A'}
+}
+let data=JSON.parse(localStorage.getItem(key))||seed(),care=false,closed=false
+const ticket=id=>data.tickets.find(t=>t.id===id), stage=t=>t.history.length-1, resolved=t=>stage(t)===3
+const attached=t=>data.reports.filter(r=>r.id===t.id&&r.kind!=='pending')
+function priority(t){
+ const count=new Set(attached(t).map(r=>r.who)).size,days=Math.floor(((t.history[3]||Date.now())-t.history[0])/day)
+ return {count,days,score:3*t.s+Math.min(count,3)+Math.min(days,3)}
+}
+const matches=(a,f)=>data.tickets.filter(t=>!resolved(t)&&t.a===a&&t.f===f)
+function create(a,f,time=Date.now(),s=2){
+ const id=data.tickets.at(-1).id+1
+ data.tickets.push({id,a,f,s,history:[time]})
+ return id
+}
+function save(msg=''){
+ localStorage.setItem(key,JSON.stringify(data))
+ render(msg)
+}
+const options=(list,v)=>list.map((x,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+x+'</option>').join('')
+function heading(t){
+ const [place,name,code]=assets[t.a]
+ return `<div class="row"><span class="id">#FQ-${t.id}</span><span class="chip s${stage(t)}">${states[stage(t)]}</span></div><h3>${name} · ${faults[t.f]}</h3><div class="muted">${place} &nbsp; / &nbsp; ${code}</div>`
+}
+function timeline(t){
+ return '<div class="track">'+states.map((x,i)=>`<div class="step ${t.history[i]?'done':''}"><span>${t.history[i]?'✓':i+1}</span>${x}<small>${t.history[i]?new Date(t.history[i]).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</small></div>`).join('')+'</div>'
+}
+function render(msg=''){
+ $('views').innerHTML=['Resident','Caretaker'].map((x,i)=>`<button aria-pressed="${care===!!i}" class="${care===!!i?'active':''}" onclick="care=!!${i};closed=false;render()">${icon(i?'tools':'person')}${x}</button>`).join('')
+ $('title').textContent=care?'Maintenance queue':'Resident dashboard'
+ $('subtitle').textContent=care?'Review repeat reports and track repairs by priority.':'Report a shared maintenance issue and track your repairs.'
+ $('stats').innerHTML=[['reports','Reports',data.reports.length],['tickets','Tickets',data.tickets.length],['link','Linked repeats',data.reports.filter(r=>r.kind==='linked').length]].map(([k,x,n])=>`<div class="stat">${icon(k)}<div><strong>${n}</strong><small>${x}</small></div></div>`).join('')
+ $('message').className=msg?'flash':''
+ $('message').textContent=msg
+ if(care)queue();else resident()
+}
+const places=[...new Set(assets.map(a=>a[0]))]
+function resident(){
+ const mine=data.reports.filter(r=>r.who===data.who).reverse()
+ const ids=[...new Set(mine.map(r=>r.id))]
+ $('app').innerHTML=`<div class="grid"><section><h2>${icon('add')}Report an issue</h2>
+ <form id="form"><label>Location<select id="place">${options(places,1)}</select></label>
+ <label>Asset<select id="asset"></select></label>
+ <label>Fault category<select id="fault">${options(faults,0)}</select></label>
+ <label>Note <small>(optional)</small><textarea id="note" rows="2" maxlength="240" placeholder="Describe the fault without personal details"></textarea></label>
+ <button class="primary">Submit report &nbsp; →</button></form></section>
+ <section><div class="row head"><h2>${icon('tickets')}My tickets</h2><select aria-label="Demo resident" id="who">${['A','B'].map(x=>'<option value="'+x+'" '+(x===data.who?'selected':'')+'>Resident '+x+'</option>').join('')}</select></div>
+ ${ids.map((id,i)=>{
+ const t=ticket(id),pending=mine.filter(r=>r.id===id&&r.kind==='pending').length
+ return `<details ${i?'':'open'}><summary>${heading(t)}</summary>${pending?'<p class="pending chip">'+pending+' awaiting caretaker review</p>':''}${timeline(t)}<small>${attached(t).length} report(s) on this ticket</small></details>`
+ }).join('')}</section></div>`
+ $('who').onchange=e=>{data.who=e.target.value;save()}
+ $('place').onchange=()=>{$('asset').innerHTML=assets.map(([p,n,c],i)=>p===places[$('place').value]?`<option value="${i}">${n} · ${c}</option>`:'').join('')}
+ $('place').onchange()
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ const a=+$('asset').value,f=+$('fault').value,list=matches(a,f)
+ function submit(id){
+ const pending=!!id
+ id=id||create(a,f)
+ data.reports.push({id,who:data.who,kind:pending?'pending':'original',time:Date.now(),note:$('note').value.trim()})
+ $('match').close()
+ save('#FQ-'+id+(pending?' · Repeat sent for caretaker review.':' · New ticket opened.'))
+ window.scrollTo(0,0)
+ }
+ if(!list.length)return submit()
+ const d=$('match')
+ d.innerHTML='<h2>Is this the same issue?</h2><p>Location, asset ID and fault category match. The caretaker will review your suggestion.</p>'+list.map(t=>`<div class="review">${heading(t)}<p><small>Opened ${new Date(t.history[0]).toLocaleString()}</small></p><button class="primary" data-id="${t.id}">Same issue</button></div>`).join('')+'<div class="actions"><button id="different">Different issue</button><button id="cancel">Cancel</button></div>'
+ d.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>submit(+b.dataset.id))
+ $('different').onclick=()=>submit()
+ $('cancel').onclick=()=>d.close()
+ d.showModal()
+ }
+}
+function decide(i,link){
+ const r=data.reports[i],t=ticket(r.id)
+ if(r.kind!=='pending'||resolved(t))return
+ r.kind=link?'linked':'original'
+ if(!link)r.id=create(t.a,t.f,r.time,t.s)
+ save(link?'Repeat linked to #FQ-'+r.id+'. Priority score '+priority(t).score+'.':'Separate ticket #FQ-'+r.id+' opened.')
+}
+function advance(id){
+ const t=ticket(id)
+ if(resolved(t)||stage(t)===2&&data.reports.some(r=>r.id===id&&r.kind==='pending'))return
+ t.history.push(Date.now())
+ save('#FQ-'+id+' · '+states[stage(t)])
+}
+function note(r){
+ return r.note?'<p class="note">'+r.note.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</p>':''
+}
+function queue(){
+ const open=data.tickets.filter(t=>!resolved(t)).length
+ const list=data.tickets.filter(t=>resolved(t)===closed).sort((a,b)=>closed?b.history[3]-a.history[3]:priority(b).score-priority(a).score||a.history[0]-b.history[0]||a.id-b.id)
+ const reviews=data.reports.map((r,i)=>r.kind==='pending'?`<div class="review"><b>Suggested repeat · Resident ${r.who}</b>${heading(ticket(r.id))}${note(r)}<div class="actions"><button class="primary" onclick="decide(${i},true)">Confirm & link</button><button onclick="decide(${i},false)">Reject & split</button></div></div>`:'').join('')
+ $('app').innerHTML=`<section><div class="row head"><h2>${icon('tools')}Repair tickets</h2><div class="tabs"><button class="${closed?'':'primary'}" onclick="closed=false;render()">Open (${open})</button><button class="${closed?'primary':''}" onclick="closed=true;render()">Resolved (${data.tickets.length-open})</button></div></div>
+ <small>${closed?'Most recently resolved first · Scores at resolution':'Highest score first · Oldest first for ties'}<br>Score = 3 × severity + min(distinct reporters, 3) + min(completed days open, 3)</small>
+ ${closed?'':reviews}<div class="queue" style="margin-top:16px">${list.map(t=>{
+ const {count,days,score}=priority(t),notes=attached(t).map(note).join('')
+ const blocked=stage(t)===2&&data.reports.some(r=>r.kind==='pending'&&r.id===t.id)
+ return `<article class="ticket">${heading(t)}
+ <div class="score"><b>Score ${score}</b> &nbsp; · &nbsp; 3 × ${t.s} + ${Math.min(count,3)} + ${Math.min(days,3)}<br><small>${levels[t.s]} severity · ${count} distinct reporter(s) · ${days} full day(s)</small></div>
+ <small>${attached(t).length} report(s) · Opened ${new Date(t.history[0]).toLocaleString()}</small>
+ ${notes?'<details><summary>Report notes</summary>'+notes+'</details>':''}
+ ${closed?timeline(t):`<div class="actions"><select aria-label="Severity FQ-${t.id}" onchange="ticket(${t.id}).s=+this.value;save('Priority updated for #FQ-${t.id}')">${levels.map((x,i)=>i?`<option value="${i}" ${i===t.s?'selected':''}>${i} · ${x}</option>`:'').join('')}</select>${blocked?'<small>Review repeats before resolving.</small>':`<button class="primary" onclick="advance(${t.id})">${['Assign','Start work','Resolve'][stage(t)]} →</button>`}</div>`}
+ </article>`
+ }).join('')||'No tickets in this view.'}</div></section>`
+}
+$('reset').onclick=()=>{if(confirm('Replace all local demo changes with the original simulation?')){data=seed();care=closed=false;save('Demo reset.');window.scrollTo(0,0)}}
+save()
+</script></html>
+
